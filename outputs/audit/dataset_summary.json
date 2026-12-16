@@ -1,0 +1,98 @@
+{
+  "total_images": 1020,
+  "categories": {
+    "curved": {
+      "count": 170,
+      "top_resolutions": {
+        "3024x4032": 75,
+        "1536x2048": 35,
+        "1261x1681": 2,
+        "1123x1499": 1,
+        "1167x1556": 1
+      },
+      "mean_luminance": 128.67,
+      "mean_luminance_std": 67.51,
+      "mean_dynamic_range": 211.38,
+      "non_default_exif_count": 0
+    },
+    "fold": {
+      "count": 170,
+      "top_resolutions": {
+        "3024x4032": 75,
+        "1536x2048": 41,
+        "1131x1403": 1,
+        "1182x1592": 1,
+        "1195x1559": 1
+      },
+      "mean_luminance": 128.36,
+      "mean_luminance_std": 68.01,
+      "mean_dynamic_range": 211.76,
+      "non_default_exif_count": 0
+    },
+    "incomplete": {
+      "count": 170,
+      "top_resolutions": {
+        "1536x2048": 112,
+        "1349x1798": 2,
+        "1402x1869": 2,
+        "1029x1373": 1,
+        "1033x1377": 1
+      },
+      "mean_luminance": 126.36,
+      "mean_luminance_std": 66.03,
+      "mean_dynamic_range": 208.42,
+      "non_default_exif_count": 0
+    },
+    "perspective": {
+      "count": 170,
+      "top_resolutions": {
+        "3024x4032": 74,
+        "1536x2048": 43,
+        "1053x1449": 1,
+        "1076x1424": 1,
+        "1119x1187": 1
+      },
+      "mean_luminance": 127.23,
+      "mean_luminance_std": 67.07,
+      "mean_dynamic_range": 208.0,
+      "non_default_exif_count": 0
+    },
+    "random": {
+      "count": 170,
+      "top_resolutions": {
+        "3024x4032": 75,
+        "1536x2048": 61,
+        "1131x1508": 1,
+        "1146x1528": 1,
+        "1213x1618": 1
+      },
+      "mean_luminance": 124.72,
+      "mean_luminance_std": 68.98,
+      "mean_dynamic_range": 212.23,
+      "non_default_exif_count": 1
+    },
+    "rotate": {
+      "count": 170,
+      "top_resolutions": {
+        "1536x2048": 161,
+        "1157x1543": 1,
+        "1221x1629": 1,
+        "1397x1863": 1,
+        "1401x1869": 1
+      },
+      "mean_luminance": 129.04,
+      "mean_luminance_std": 63.4,
+      "mean_dynamic_range": 206.36,
+      "non_default_exif_count": 0
+    }
+  },
+  "width_range": [
+    977,
+    3024
+  ],
+  "height_range": [
+    1047,
+    4032
+  ],
+  "total_size_mb": 2212.64
+}

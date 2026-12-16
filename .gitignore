@@ -1,8 +1,38 @@
+# Dataset & generated outputs (keep lightweight numeric benchmarks only)
 WarpDoc/
+outputs/*
+!outputs/benchmark/
+!outputs/eval/
+outputs/eval/*
+!outputs/eval/summary_metrics.json
+!outputs/eval/figures/
+outputs/eval/figures/*
+!outputs/eval/figures/cer_wer_by_category.png
+!outputs/eval/figures/word_f1_by_category.png
+!outputs/audit/
+outputs/audit/*
+!outputs/audit/category_overview.png
+!outputs/audit/dataset_summary.json
+data/
+dataset/
+datasets/
+*.zip
+*.tar.gz
+
+# Course prompt & local tooling
+Computer Vision Final Project.pdf
+.superpowers/
+.vscode/
+
+# Python / OS / env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
 .DS_Store
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
-Computer Vision Final Project.pdf

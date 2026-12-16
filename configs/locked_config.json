@@ -1,0 +1,18 @@
+{
+  "max_output_dim": 2400,
+  "skew_threshold_deg": 0.5,
+  "peak_z_threshold": 7.0,
+  "notch_sigma": 5.0,
+  "illumination_method": "background_division",
+  "spread_threshold": 18.0,
+  "max_clahe_clip": 2.2,
+  "noise_threshold": 2.5,
+  "sharpen_min": 0.25,
+  "sharpen_max": 1.1,
+  "ocr_output_mode": "grayscale",
+  "sauvola_window": 31,
+  "sauvola_k": 0.2,
+  "gaussian_block_size": 31,
+  "gaussian_c": 10,
+  "min_speckle_area": 4
+}

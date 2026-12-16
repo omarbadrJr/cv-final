@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cv-doc-ocr"
+version = "0.1.0"
+description = "Classical CV document preprocessing, OCR evaluation, and PySide6 desktop app"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "opencv-python-headless>=4.10",
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "pillow>=10.4",
+    "pytesseract>=0.3.13",
+    "rapidfuzz>=3.9",
+    "matplotlib>=3.9",
+    "PySide6>=6.7",
+    "jupyter>=1.1",
+    "nbconvert>=7.16",
+    "ipykernel>=6.29",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+]
+
+[project.scripts]
+cv-eval = "cv_doc_ocr.eval:main"
+cv-gui = "cv_doc_ocr.gui:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cv_doc_ocr"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
