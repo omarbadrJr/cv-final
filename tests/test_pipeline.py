@@ -3,7 +3,14 @@ import cv2
 import numpy as np
 from cv_doc_ocr.enhance import binarize_for_ocr, denoise_and_sharpen, estimate_noise_sigma, normalize_illumination, sauvola_binarize
 from cv_doc_ocr.frequency import apply_homomorphic_filter, detect_and_filter_periodic_noise
-from cv_doc_ocr.geometry import estimate_skew_angle, extract_paper_cue, order_quad_points, rectify_page
+from cv_doc_ocr.geometry import (
+    dewarp_curved_page,
+    estimate_skew_angle,
+    extract_paper_cue,
+    order_quad_points,
+    rectify_page,
+)
+from cv_doc_ocr.ocr import compute_cer, run_tesseract_ocr
 from cv_doc_ocr.pipeline import PipelineConfig, PipelineResult, run_pipeline
 
 
@@ -161,3 +168,105 @@ def test_estimate_skew_angle_mild_tilts_without_dead_zone(synthetic_text_page):
         rot = cv2.warpAffine(synthetic_text_page, M, (w, h), borderValue=255)
         corr, _ = estimate_skew_angle(rot, max_angle_deg=max_ang)
         assert abs(corr - (-tilt)) < 0.75, f"tilt={tilt}, max_ang={max_ang}, got corr={corr}"
+
+
+def test_scanner_bed_excludes_metal_hardware_and_warps_paper(synthetic_scanner_scene):
+    scene, gt_mask, gt_corners = synthetic_scanner_scene
+    res = run_pipeline(scene, PipelineConfig(), capture_stages=True)
+    diag = res.diagnostics
+    mask = res.stages["geo_mask"]
+
+    inter = float(np.count_nonzero(cv2.bitwise_and(mask, gt_mask)))
+    union = float(np.count_nonzero(cv2.bitwise_or(mask, gt_mask)))
+    hw_fp = float(np.count_nonzero(cv2.bitwise_and(mask, cv2.bitwise_not(gt_mask)))) / float(np.count_nonzero(gt_mask == 0))
+    assert inter / max(union, 1.0) > 0.90
+    assert hw_fp < 0.03
+    assert diag["geometry_mode"] == "perspective_warp"
+    assert diag["perspective_accepted"] is True
+    assert len(diag["detected_corners"]) == 4
+    corner_err = np.linalg.norm(np.array(diag["detected_corners"], dtype=np.float32) - gt_corners, axis=1).max()
+    assert corner_err < 25.0
+    text = run_tesseract_ocr(res.ocr_input).text.lower()
+    assert "scanner" in text and "isolates" in text
+
+
+def test_clean_background_and_uneven_shadow_preserve_full_page(synthetic_text_page):
+    # Clean dark-green background with upright page
+    H, W = 1350, 1050
+    clean_scene = np.full((H, W, 3), (38, 62, 42), dtype=np.uint8)
+    pw, ph = synthetic_text_page.shape[1], synthetic_text_page.shape[0]
+    ox, oy = (W - pw) // 2, (H - ph) // 2
+    clean_scene[oy : oy + ph, ox : ox + pw] = cv2.cvtColor(synthetic_text_page, cv2.COLOR_GRAY2BGR)
+    res_clean = run_pipeline(clean_scene, PipelineConfig(), capture_stages=True)
+    assert res_clean.diagnostics["geometry_mode"] == "perspective_warp"
+    assert abs(float(res_clean.diagnostics["applied_rotation_deg"])) < 1.5
+
+    # Strong uneven cool shadow across the page must preserve >92% of the paper mask
+    shadow_scene = clean_scene.copy().astype(np.float32)
+    yy, xx = np.mgrid[0:H, 0:W]
+    shade = np.clip(1.05 - 0.55 * (yy / float(H)), 0.45, 1.0)
+    shadow_scene[oy : oy + ph, ox : ox + pw, 0] *= shade[oy : oy + ph, ox : ox + pw]
+    shadow_scene[oy : oy + ph, ox : ox + pw, 1] *= shade[oy : oy + ph, ox : ox + pw] * 0.94
+    shadow_scene[oy : oy + ph, ox : ox + pw, 2] *= shade[oy : oy + ph, ox : ox + pw] * 0.88
+    res_sh = run_pipeline(np.clip(shadow_scene, 0, 255).astype(np.uint8), PipelineConfig(), capture_stages=True)
+    sh_mask = res_sh.stages["geo_mask"]
+    assert float((sh_mask[oy : oy + ph, ox : ox + pw] > 0).mean()) > 0.92
+
+
+def test_curved_page_independent_dewarping_improves_ocr(synthetic_curved_page):
+    curved, clean = synthetic_curved_page
+    dewarped, curv_diag = dewarp_curved_page(curved)
+    assert curv_diag["curvature_attempted"] is True
+    assert curv_diag["curvature_applied"] is True
+    ref_text = run_tesseract_ocr(clean).text
+    cer_before = compute_cer(ref_text, run_tesseract_ocr(curved).text)
+    cer_after = compute_cer(ref_text, run_tesseract_ocr(dewarped).text)
+    assert cer_after < cer_before * 0.5
+
+    # Real WarpDoc curved/0042 (cubicle metal surrounds paper): must exclude metal clutter
+    p42 = Path(__file__).resolve().parents[1] / "WarpDoc" / "image" / "curved" / "0042.jpg"
+    if p42.is_file():
+        bgr = load_image_bgr_helper(p42)
+        y, cue, _ = extract_paper_cue(bgr)
+        _, _, diag = rectify_page(bgr, y, cue)
+        assert float(diag["quad_area_ratio"]) < 0.55
+        assert diag["perspective_accepted"] is False
+
+
+def test_failure_safe_no_document_scene_falls_back_cleanly():
+    rng = np.random.default_rng(77)
+    # Uniform noisy texture with zero document boundary and zero ink
+    no_doc = np.dstack([rng.integers(110, 130, size=(600, 600), dtype=np.uint8)] * 3)
+    res = run_pipeline(no_doc, PipelineConfig(), capture_stages=True)
+    diag = res.diagnostics
+    assert diag["geometry_mode"] == "full_frame"
+    assert diag["boundary_status"] == "fallback_full_frame"
+    assert diag["perspective_accepted"] is False
+    assert float(diag["applied_rotation_deg"]) == 0.0
+    assert any("detection:" in entry for entry in diag["geometry_log"])
+
+
+def test_deskew_rejects_tilted_hardware_stripes_and_logs_decision(synthetic_text_page):
+    # Upright text sheet surrounded by strong -35 deg tilted hardware bars
+    H, W = 1400, 1200
+    scene = np.full((H, W, 3), (45, 48, 52), dtype=np.uint8)
+    for k in range(-6, 7):
+        y0 = H // 2 + k * 140
+        cv2.line(scene, (0, y0 - 280), (W, y0 + 280), (195, 198, 200), 16)
+    pw, ph = synthetic_text_page.shape[1], synthetic_text_page.shape[0]
+    ox, oy = (W - pw) // 2, (H - ph) // 2
+    scene[oy : oy + ph, ox : ox + pw] = cv2.cvtColor(synthetic_text_page, cv2.COLOR_GRAY2BGR)
+
+    res = run_pipeline(scene, PipelineConfig(), capture_stages=True)
+    diag = res.diagnostics
+    assert abs(float(diag["applied_rotation_deg"])) < 2.0
+    assert "estimated_rotation_deg" in diag and "deskew_reason" in diag
+    assert any("deskew:" in entry for entry in diag["geometry_log"])
+
+    # Real WarpDoc random/0138: must not snap to +60 deg floor grout orientation
+    p138 = Path(__file__).resolve().parents[1] / "WarpDoc" / "image" / "random" / "0138.jpg"
+    if p138.is_file():
+        bgr = load_image_bgr_helper(p138)
+        y, cue, _ = extract_paper_cue(bgr)
+        _, _, d138 = rectify_page(bgr, y, cue)
+        assert abs(float(d138["applied_rotation_deg"])) < 10.0

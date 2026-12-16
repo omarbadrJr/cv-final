@@ -68,12 +68,14 @@ def run_pipeline(
     cfg = config or PipelineConfig()
 
     luminance_y, paper_cue, color_cast_mean = extract_paper_cue(bgr)
+    geo_stages: dict[str, np.ndarray] | None = {} if capture_stages else None
     rect_y, _, geo_diag = rectify_page(
         bgr,
         luminance_y,
         paper_cue,
         max_output_dim=cfg.max_output_dim,
         skew_threshold_deg=cfg.skew_threshold_deg,
+        debug_stages=geo_stages,
     )
     freq_y, spectrum_preview, fft_diag = detect_and_filter_periodic_noise(
         rect_y,
@@ -107,6 +109,10 @@ def run_pipeline(
         applied.append("deskew_rotation")
     else:
         skipped.append("deskew_rotation")
+    if geo_diag.get("curvature_applied"):
+        applied.append("curvature_dewarp")
+    else:
+        skipped.append("curvature_dewarp")
     if fft_diag["fft_filter_applied"]:
         applied.append("frequency_notch")
     else:
@@ -139,6 +145,7 @@ def run_pipeline(
             "raw": bgr,
             "luminance": luminance_y,
             "geometry": rect_y,
+            **(geo_stages or {}),
             "fft_spectrum": spectrum_preview,
             "frequency": freq_y,
             "illumination": illum_y,

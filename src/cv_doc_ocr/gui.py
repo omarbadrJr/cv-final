@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QPlainTextEdit,
     QPushButton,
+    QScrollArea,
     QSplitter,
     QTabWidget,
     QVBoxLayout,
@@ -254,6 +255,21 @@ class DocumentOcrWindow(QMainWindow):
         self.stage_tabs.addTab(before_after, "Before vs After")
 
         self._stage_canvases: dict[str, ImageCanvas] = {}
+        self._geo_canvases: dict[str, ImageCanvas] = {}
+        self.geometry_subtabs = QTabWidget()
+        geo_defs = [
+            ("geo_original", "1. Original"),
+            ("geo_boundary_overlay", "2. Boundary Overlay"),
+            ("geo_mask", "3. Document Mask"),
+            ("geo_cropped", "4. Cropped"),
+            ("geo_perspective", "5. Perspective"),
+            ("geo_deskewed", "6. Deskewed"),
+        ]
+        for gkey, glabel in geo_defs:
+            gcanvas = ImageCanvas()
+            self._geo_canvases[gkey] = gcanvas
+            self.geometry_subtabs.addTab(gcanvas, glabel)
+
         stage_defs = [
             ("luminance", "1. Luminance"),
             ("geometry", "2. Geometry"),
@@ -264,9 +280,13 @@ class DocumentOcrWindow(QMainWindow):
             ("ocr_input", "Final OCR Input"),
         ]
         for key, label in stage_defs:
-            canvas = ImageCanvas()
-            self._stage_canvases[key] = canvas
-            self.stage_tabs.addTab(canvas, label)
+            if key == "geometry":
+                self._stage_canvases[key] = self._geo_canvases["geo_deskewed"]
+                self.stage_tabs.addTab(self.geometry_subtabs, label)
+            else:
+                canvas = ImageCanvas()
+                self._stage_canvases[key] = canvas
+                self.stage_tabs.addTab(canvas, label)
 
         main_split.addWidget(self.stage_tabs)
 
@@ -277,7 +297,12 @@ class DocumentOcrWindow(QMainWindow):
         self._diag_labels: dict[str, QLabel] = {}
         for field_key, title in [
             ("geometry_mode", "Geometry Mode"),
-            ("applied_rotation_deg", "Applied Rotation"),
+            ("detection_method", "Detection Method"),
+            ("boundary_status", "Boundary Status"),
+            ("detected_corners", "Detected Corners"),
+            ("perspective_correction", "Perspective"),
+            ("rotation_summary", "Rotation (Est -> Applied)"),
+            ("curvature_correction", "Curvature Dewarp"),
             ("illumination_spread", "Illumination Spread"),
             ("noise_sigma", "Noise Sigma"),
             ("laplacian_var", "Sharpness (Lap. Var)"),
@@ -289,7 +314,17 @@ class DocumentOcrWindow(QMainWindow):
             lbl.setWordWrap(True)
             self._diag_labels[field_key] = lbl
             diag_form.addRow(f"{title}:", lbl)
-        right_panel.addWidget(diag_box)
+
+        self.geometry_log_edit = QPlainTextEdit()
+        self.geometry_log_edit.setReadOnly(True)
+        self.geometry_log_edit.setMaximumHeight(92)
+        self.geometry_log_edit.setPlaceholderText("Geometry decision log will appear here.")
+        diag_form.addRow("Geometry Log:", self.geometry_log_edit)
+
+        diag_scroll = QScrollArea()
+        diag_scroll.setWidgetResizable(True)
+        diag_scroll.setWidget(diag_box)
+        right_panel.addWidget(diag_scroll)
 
         ocr_group = QGroupBox("Extracted OCR Text")
         ocr_layout = QVBoxLayout(ocr_group)
@@ -308,7 +343,7 @@ class DocumentOcrWindow(QMainWindow):
         ocr_layout.addWidget(self.text_tabs)
         right_panel.addWidget(ocr_group)
 
-        right_panel.setSizes([260, 520])
+        right_panel.setSizes([340, 440])
         main_split.addWidget(right_panel)
         main_split.setSizes([860, 500])
 
@@ -341,6 +376,8 @@ class DocumentOcrWindow(QMainWindow):
         self.enhanced_canvas.fit_view()
         for c in self._stage_canvases.values():
             c.fit_view()
+        for c in self._geo_canvases.values():
+            c.fit_view()
 
     def open_image_path(self, path: Path | str) -> None:
         """Dispatch asynchronous preprocessing + OCR for an image path."""
@@ -365,10 +402,36 @@ class DocumentOcrWindow(QMainWindow):
             stage_arr = payload.pipeline_result.stages.get(key)
             if stage_arr is not None:
                 canvas.set_array(stage_arr)
+        for gkey, gcanvas in self._geo_canvases.items():
+            geo_arr = payload.pipeline_result.stages.get(gkey)
+            if geo_arr is not None:
+                gcanvas.set_array(geo_arr)
 
         diag = payload.pipeline_result.diagnostics
         self._diag_labels["geometry_mode"].setText(str(diag.get("geometry_mode", "-")))
-        self._diag_labels["applied_rotation_deg"].setText(f"{diag.get('applied_rotation_deg', 0.0)} deg")
+        self._diag_labels["detection_method"].setText(str(diag.get("detection_method", "-")))
+        self._diag_labels["boundary_status"].setText(
+            f"{diag.get('boundary_status', '-')} (conf={float(diag.get('boundary_confidence', 0.0)):.3f})"
+        )
+        corners = diag.get("detected_corners") or []
+        self._diag_labels["detected_corners"].setText(
+            ", ".join(f"({pt[0]:.0f}, {pt[1]:.0f})" for pt in corners) if corners else "none"
+        )
+        persp_ok = bool(diag.get("perspective_accepted", False))
+        self._diag_labels["perspective_correction"].setText(
+            "Accepted" if persp_ok else f"Rejected ({diag.get('perspective_reason', 'n/a')})"
+        )
+        self._diag_labels["rotation_summary"].setText(
+            f"est={diag.get('estimated_rotation_deg', 0.0)} deg -> "
+            f"applied={diag.get('applied_rotation_deg', 0.0)} deg | "
+            f"docstrum={diag.get('docstrum_angle_deg')} ({diag.get('deskew_reason', '-')})"
+        )
+        curv_state = (
+            "Applied"
+            if diag.get("curvature_applied")
+            else ("Attempted (rejected)" if diag.get("curvature_attempted") else "Skipped")
+        )
+        self._diag_labels["curvature_correction"].setText(f"{curv_state} ({diag.get('curvature_reason', '-')})")
         self._diag_labels["illumination_spread"].setText(f"{diag.get('illumination_spread', 0.0)}")
         self._diag_labels["noise_sigma"].setText(f"{diag.get('noise_sigma', 0.0)}")
         self._diag_labels["laplacian_var"].setText(f"{diag.get('laplacian_var', 0.0)}")
@@ -378,6 +441,7 @@ class DocumentOcrWindow(QMainWindow):
         )
         self._diag_labels["stages_applied"].setText(", ".join(diag.get("stages_applied", [])))
         self._diag_labels["stages_skipped"].setText(", ".join(diag.get("stages_skipped", [])) or "none")
+        self.geometry_log_edit.setPlainText("\n".join(str(line) for line in diag.get("geometry_log", [])))
 
         self.enhanced_text_edit.setPlainText(payload.enhanced_ocr.text)
         self.raw_text_edit.setPlainText(payload.raw_ocr.text)

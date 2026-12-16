@@ -140,3 +140,75 @@ def add_sinusoidal_stripes():
         return np.clip(gray.astype(np.float32) + wave, 0, 255).astype(np.uint8)
 
     return _add
+
+
+@pytest.fixture()
+def synthetic_scanner_scene() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Document photographed on a flatbed scanner with metallic supports and textured desk surround."""
+    H, W = 1400, 1100
+    rng = np.random.default_rng(123)
+    scene = np.zeros((H, W, 3), dtype=np.uint8)
+    tex = rng.integers(150, 195, size=(H, W), dtype=np.uint8)
+    scene[:, :, 0] = tex
+    scene[:, :, 1] = np.clip(tex.astype(np.int32) + 4, 0, 255).astype(np.uint8)
+    scene[:, :, 2] = np.clip(tex.astype(np.int32) + 8, 0, 255).astype(np.uint8)
+
+    # Outer scanner housing frame (larger than the document)
+    cv2.rectangle(scene, (60, 70), (W - 60, H - 70), (52, 55, 58), -1)
+    cv2.rectangle(scene, (60, 70), (W - 60, H - 70), (175, 178, 182), 14)
+    # Brushed metallic aluminum scanner support arms
+    for x0, x1 in ((90, 175), (W - 185, W - 95)):
+        grad = np.linspace(155, 215, x1 - x0, dtype=np.uint8)[None, :, None]
+        scene[110 : H - 110, x0:x1] = np.repeat(grad, 3, axis=2)
+        cv2.rectangle(scene, (x0, 110), (x1, H - 110), (95, 98, 102), 3)
+    scene[95:165, 150 : W - 150] = (188, 192, 196)
+    cv2.rectangle(scene, (150, 95), (W - 150, 165), (80, 84, 88), 3)
+    cv2.rectangle(scene, (180, 170), (W - 190, H - 120), (35, 38, 42), -1)
+    scene[165:290, W - 290 : W - 180] = (195, 198, 200)
+
+    pw, ph = 640, 900
+    page = np.full((ph, pw, 3), (242, 244, 246), dtype=np.uint8)
+    cv2.putText(page, "SCANNER ISOLATION TEST", (55, 95), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (20, 20, 20), 2, cv2.LINE_AA)
+    for i in range(14):
+        cv2.putText(
+            page,
+            f"Line {i + 1:02d}: Classical CV isolates paper from metal hardware.",
+            (50, 165 + i * 50),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.56,
+            (25, 25, 25),
+            2,
+            cv2.LINE_AA,
+        )
+    src = np.array([[0, 0], [pw - 1, 0], [pw - 1, ph - 1], [0, ph - 1]], dtype=np.float32)
+    dst = np.array([[220, 250], [835, 195], [900, 1135], [275, 1210]], dtype=np.float32)
+    M = cv2.getPerspectiveTransform(src, dst)
+    warped = cv2.warpPerspective(page, M, (W, H))
+    page_mask = np.zeros((H, W), dtype=np.uint8)
+    cv2.fillConvexPoly(page_mask, dst.astype(np.int32), 255)
+    scene = np.where(page_mask[:, :, None] > 0, warped, scene)
+    return scene, page_mask, dst
+
+
+@pytest.fixture()
+def synthetic_curved_page() -> tuple[np.ndarray, np.ndarray]:
+    """Single-column printed page with smooth cylindrical 40 px baseline bow."""
+    H, W = 1100, 820
+    clean = np.full((H, W), 245, dtype=np.uint8)
+    for i in range(14):
+        cv2.putText(
+            clean,
+            f"Paragraph line {i + 1:02d}: Classical computer vision baseline dewarping check.",
+            (55, 110 + i * 65),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.56,
+            20,
+            2,
+            cv2.LINE_AA,
+        )
+    xx = np.linspace(0.0, 1.0, W, dtype=np.float32)
+    map_x = np.broadcast_to(np.arange(W, dtype=np.float32)[None, :], (H, W)).copy()
+    bow = 160.0 * ((xx - 0.5) ** 2) - 10.0
+    map_y = np.arange(H, dtype=np.float32)[:, None] - bow[None, :]
+    curved = cv2.remap(clean, map_x, map_y, interpolation=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    return curved, clean

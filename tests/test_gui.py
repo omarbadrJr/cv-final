@@ -109,3 +109,31 @@ def test_gui_app_icon_is_valid_and_attached(qapp):
     assert not win.windowIcon().isNull()
     win.close()
     qapp.processEvents()
+
+
+def test_gui_geometry_subtabs_and_diagnostics_populate(qapp, tmp_path: Path, synthetic_scanner_scene):
+    scene, _, _ = synthetic_scanner_scene
+    p = tmp_path / "scanner_doc.png"
+    cv2.imwrite(str(p), scene)
+
+    win = DocumentOcrWindow()
+    win.open_image_path(p)
+    _wait_idle(win, qapp, timeout_s=25.0)
+
+    assert win.error_banner.isHidden()
+    assert win.geometry_subtabs.count() == 6
+    assert len(win._geo_canvases) == 6
+    for canvas in win._geo_canvases.values():
+        assert not canvas._pixmap_item.pixmap().isNull()
+
+    assert win._diag_labels["detection_method"].text() not in {"", "-"}
+    assert "detected" in win._diag_labels["boundary_status"].text()
+    assert win._diag_labels["perspective_correction"].text() == "Accepted"
+    assert win._diag_labels["curvature_correction"].text() not in {"", "-"}
+    assert win._diag_labels["detected_corners"].text() not in {"", "-", "none"}
+
+    log_txt = win.geometry_log_edit.toPlainText()
+    for prefix in ("detection:", "perspective:", "deskew:", "curvature:"):
+        assert prefix in log_txt
+    win.close()
+    qapp.processEvents()
