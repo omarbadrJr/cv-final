@@ -1,5 +1,6 @@
-# Dataset & generated outputs (keep lightweight numeric benchmarks only)
-WarpDoc/
+# Dataset & generated outputs (track supplementary dataset_completion and lightweight numeric benchmarks only)
+WarpDoc/*
+!WarpDoc/dataset_completion/
 outputs/*
 !outputs/benchmark/
 !outputs/eval/

@@ -7,6 +7,8 @@
   "spread_threshold": 18.0,
   "max_clahe_clip": 2.2,
   "noise_threshold": 2.5,
+  "impulse_threshold": 0.008,
+  "impulse_diff": 60,
   "sharpen_min": 0.25,
   "sharpen_max": 1.1,
   "ocr_output_mode": "grayscale",

@@ -1,0 +1,151 @@
+file,base,source,category,width,height,parameters
+base_originals/book_english_unit2.jpg,book_english_unit2,test-sampels/Images/Image.jpeg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/book_english_unit2.jpg,book_english_unit2,test-sampels/Images/Image.jpeg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261218"
+gaussian_noise/book_english_unit2.jpg,book_english_unit2,test-sampels/Images/Image.jpeg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261218"
+sinusoidal_periodic/book_english_unit2.jpg,book_english_unit2,test-sampels/Images/Image.jpeg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/book_english_unit2.jpg,book_english_unit2,test-sampels/Images/Image.jpeg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/book_stepahead_november_revision.jpg,book_stepahead_november_revision,test-sampels/Images/Image 2.jpeg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/book_stepahead_november_revision.jpg,book_stepahead_november_revision,test-sampels/Images/Image 2.jpeg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261219"
+gaussian_noise/book_stepahead_november_revision.jpg,book_stepahead_november_revision,test-sampels/Images/Image 2.jpeg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261219"
+sinusoidal_periodic/book_stepahead_november_revision.jpg,book_stepahead_november_revision,test-sampels/Images/Image 2.jpeg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/book_stepahead_november_revision.jpg,book_stepahead_november_revision,test-sampels/Images/Image 2.jpeg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_perspective_0000.jpg,warpdoc_perspective_0000,WarpDoc/image/perspective/0000.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_perspective_0000.jpg,warpdoc_perspective_0000,WarpDoc/image/perspective/0000.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261220"
+gaussian_noise/warpdoc_perspective_0000.jpg,warpdoc_perspective_0000,WarpDoc/image/perspective/0000.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261220"
+sinusoidal_periodic/warpdoc_perspective_0000.jpg,warpdoc_perspective_0000,WarpDoc/image/perspective/0000.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_perspective_0000.jpg,warpdoc_perspective_0000,WarpDoc/image/perspective/0000.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_rotate_0000.jpg,warpdoc_rotate_0000,WarpDoc/image/rotate/0000.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_rotate_0000.jpg,warpdoc_rotate_0000,WarpDoc/image/rotate/0000.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261221"
+gaussian_noise/warpdoc_rotate_0000.jpg,warpdoc_rotate_0000,WarpDoc/image/rotate/0000.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261221"
+sinusoidal_periodic/warpdoc_rotate_0000.jpg,warpdoc_rotate_0000,WarpDoc/image/rotate/0000.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_rotate_0000.jpg,warpdoc_rotate_0000,WarpDoc/image/rotate/0000.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_fold_0000.jpg,warpdoc_fold_0000,WarpDoc/image/fold/0000.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_fold_0000.jpg,warpdoc_fold_0000,WarpDoc/image/fold/0000.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261222"
+gaussian_noise/warpdoc_fold_0000.jpg,warpdoc_fold_0000,WarpDoc/image/fold/0000.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261222"
+sinusoidal_periodic/warpdoc_fold_0000.jpg,warpdoc_fold_0000,WarpDoc/image/fold/0000.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_fold_0000.jpg,warpdoc_fold_0000,WarpDoc/image/fold/0000.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_curved_0000.jpg,warpdoc_curved_0000,WarpDoc/image/curved/0000.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_curved_0000.jpg,warpdoc_curved_0000,WarpDoc/image/curved/0000.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261223"
+gaussian_noise/warpdoc_curved_0000.jpg,warpdoc_curved_0000,WarpDoc/image/curved/0000.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261223"
+sinusoidal_periodic/warpdoc_curved_0000.jpg,warpdoc_curved_0000,WarpDoc/image/curved/0000.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_curved_0000.jpg,warpdoc_curved_0000,WarpDoc/image/curved/0000.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_incomplete_0000.jpg,warpdoc_incomplete_0000,WarpDoc/image/incomplete/0000.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_incomplete_0000.jpg,warpdoc_incomplete_0000,WarpDoc/image/incomplete/0000.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261224"
+gaussian_noise/warpdoc_incomplete_0000.jpg,warpdoc_incomplete_0000,WarpDoc/image/incomplete/0000.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261224"
+sinusoidal_periodic/warpdoc_incomplete_0000.jpg,warpdoc_incomplete_0000,WarpDoc/image/incomplete/0000.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_incomplete_0000.jpg,warpdoc_incomplete_0000,WarpDoc/image/incomplete/0000.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_random_0000.jpg,warpdoc_random_0000,WarpDoc/image/random/0000.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_random_0000.jpg,warpdoc_random_0000,WarpDoc/image/random/0000.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261225"
+gaussian_noise/warpdoc_random_0000.jpg,warpdoc_random_0000,WarpDoc/image/random/0000.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261225"
+sinusoidal_periodic/warpdoc_random_0000.jpg,warpdoc_random_0000,WarpDoc/image/random/0000.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_random_0000.jpg,warpdoc_random_0000,WarpDoc/image/random/0000.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_perspective_0027.jpg,warpdoc_perspective_0027,WarpDoc/image/perspective/0027.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_perspective_0027.jpg,warpdoc_perspective_0027,WarpDoc/image/perspective/0027.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261226"
+gaussian_noise/warpdoc_perspective_0027.jpg,warpdoc_perspective_0027,WarpDoc/image/perspective/0027.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261226"
+sinusoidal_periodic/warpdoc_perspective_0027.jpg,warpdoc_perspective_0027,WarpDoc/image/perspective/0027.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_perspective_0027.jpg,warpdoc_perspective_0027,WarpDoc/image/perspective/0027.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_rotate_0028.jpg,warpdoc_rotate_0028,WarpDoc/image/rotate/0028.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_rotate_0028.jpg,warpdoc_rotate_0028,WarpDoc/image/rotate/0028.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261227"
+gaussian_noise/warpdoc_rotate_0028.jpg,warpdoc_rotate_0028,WarpDoc/image/rotate/0028.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261227"
+sinusoidal_periodic/warpdoc_rotate_0028.jpg,warpdoc_rotate_0028,WarpDoc/image/rotate/0028.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_rotate_0028.jpg,warpdoc_rotate_0028,WarpDoc/image/rotate/0028.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_curved_0050.jpg,warpdoc_curved_0050,WarpDoc/image/curved/0050.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_curved_0050.jpg,warpdoc_curved_0050,WarpDoc/image/curved/0050.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261228"
+gaussian_noise/warpdoc_curved_0050.jpg,warpdoc_curved_0050,WarpDoc/image/curved/0050.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261228"
+sinusoidal_periodic/warpdoc_curved_0050.jpg,warpdoc_curved_0050,WarpDoc/image/curved/0050.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_curved_0050.jpg,warpdoc_curved_0050,WarpDoc/image/curved/0050.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_random_0050.jpg,warpdoc_random_0050,WarpDoc/image/random/0050.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_random_0050.jpg,warpdoc_random_0050,WarpDoc/image/random/0050.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261229"
+gaussian_noise/warpdoc_random_0050.jpg,warpdoc_random_0050,WarpDoc/image/random/0050.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261229"
+sinusoidal_periodic/warpdoc_random_0050.jpg,warpdoc_random_0050,WarpDoc/image/random/0050.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_random_0050.jpg,warpdoc_random_0050,WarpDoc/image/random/0050.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_curved_0010.jpg,warpdoc_curved_0010,WarpDoc/image/curved/0010.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_curved_0010.jpg,warpdoc_curved_0010,WarpDoc/image/curved/0010.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261230"
+gaussian_noise/warpdoc_curved_0010.jpg,warpdoc_curved_0010,WarpDoc/image/curved/0010.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261230"
+sinusoidal_periodic/warpdoc_curved_0010.jpg,warpdoc_curved_0010,WarpDoc/image/curved/0010.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_curved_0010.jpg,warpdoc_curved_0010,WarpDoc/image/curved/0010.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_curved_0060.jpg,warpdoc_curved_0060,WarpDoc/image/curved/0060.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_curved_0060.jpg,warpdoc_curved_0060,WarpDoc/image/curved/0060.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261231"
+gaussian_noise/warpdoc_curved_0060.jpg,warpdoc_curved_0060,WarpDoc/image/curved/0060.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261231"
+sinusoidal_periodic/warpdoc_curved_0060.jpg,warpdoc_curved_0060,WarpDoc/image/curved/0060.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_curved_0060.jpg,warpdoc_curved_0060,WarpDoc/image/curved/0060.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_curved_0110.jpg,warpdoc_curved_0110,WarpDoc/image/curved/0110.jpg,base_originals,1201,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_curved_0110.jpg,warpdoc_curved_0110,WarpDoc/image/curved/0110.jpg,salt_pepper,1201,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261232"
+gaussian_noise/warpdoc_curved_0110.jpg,warpdoc_curved_0110,WarpDoc/image/curved/0110.jpg,gaussian_noise,1201,1600,"additive Gaussian noise sigma=18, seed 20261232"
+sinusoidal_periodic/warpdoc_curved_0110.jpg,warpdoc_curved_0110,WarpDoc/image/curved/0110.jpg,sinusoidal_periodic,1201,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_curved_0110.jpg,warpdoc_curved_0110,WarpDoc/image/curved/0110.jpg,low_contrast_shadow,1201,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_fold_0010.jpg,warpdoc_fold_0010,WarpDoc/image/fold/0010.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_fold_0010.jpg,warpdoc_fold_0010,WarpDoc/image/fold/0010.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261233"
+gaussian_noise/warpdoc_fold_0010.jpg,warpdoc_fold_0010,WarpDoc/image/fold/0010.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261233"
+sinusoidal_periodic/warpdoc_fold_0010.jpg,warpdoc_fold_0010,WarpDoc/image/fold/0010.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_fold_0010.jpg,warpdoc_fold_0010,WarpDoc/image/fold/0010.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_fold_0060.jpg,warpdoc_fold_0060,WarpDoc/image/fold/0060.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_fold_0060.jpg,warpdoc_fold_0060,WarpDoc/image/fold/0060.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261234"
+gaussian_noise/warpdoc_fold_0060.jpg,warpdoc_fold_0060,WarpDoc/image/fold/0060.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261234"
+sinusoidal_periodic/warpdoc_fold_0060.jpg,warpdoc_fold_0060,WarpDoc/image/fold/0060.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_fold_0060.jpg,warpdoc_fold_0060,WarpDoc/image/fold/0060.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_fold_0110.jpg,warpdoc_fold_0110,WarpDoc/image/fold/0110.jpg,base_originals,1193,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_fold_0110.jpg,warpdoc_fold_0110,WarpDoc/image/fold/0110.jpg,salt_pepper,1193,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261235"
+gaussian_noise/warpdoc_fold_0110.jpg,warpdoc_fold_0110,WarpDoc/image/fold/0110.jpg,gaussian_noise,1193,1600,"additive Gaussian noise sigma=18, seed 20261235"
+sinusoidal_periodic/warpdoc_fold_0110.jpg,warpdoc_fold_0110,WarpDoc/image/fold/0110.jpg,sinusoidal_periodic,1193,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_fold_0110.jpg,warpdoc_fold_0110,WarpDoc/image/fold/0110.jpg,low_contrast_shadow,1193,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_incomplete_0010.jpg,warpdoc_incomplete_0010,WarpDoc/image/incomplete/0010.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_incomplete_0010.jpg,warpdoc_incomplete_0010,WarpDoc/image/incomplete/0010.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261236"
+gaussian_noise/warpdoc_incomplete_0010.jpg,warpdoc_incomplete_0010,WarpDoc/image/incomplete/0010.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261236"
+sinusoidal_periodic/warpdoc_incomplete_0010.jpg,warpdoc_incomplete_0010,WarpDoc/image/incomplete/0010.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_incomplete_0010.jpg,warpdoc_incomplete_0010,WarpDoc/image/incomplete/0010.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_incomplete_0060.jpg,warpdoc_incomplete_0060,WarpDoc/image/incomplete/0060.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_incomplete_0060.jpg,warpdoc_incomplete_0060,WarpDoc/image/incomplete/0060.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261237"
+gaussian_noise/warpdoc_incomplete_0060.jpg,warpdoc_incomplete_0060,WarpDoc/image/incomplete/0060.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261237"
+sinusoidal_periodic/warpdoc_incomplete_0060.jpg,warpdoc_incomplete_0060,WarpDoc/image/incomplete/0060.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_incomplete_0060.jpg,warpdoc_incomplete_0060,WarpDoc/image/incomplete/0060.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_incomplete_0110.jpg,warpdoc_incomplete_0110,WarpDoc/image/incomplete/0110.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_incomplete_0110.jpg,warpdoc_incomplete_0110,WarpDoc/image/incomplete/0110.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261238"
+gaussian_noise/warpdoc_incomplete_0110.jpg,warpdoc_incomplete_0110,WarpDoc/image/incomplete/0110.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261238"
+sinusoidal_periodic/warpdoc_incomplete_0110.jpg,warpdoc_incomplete_0110,WarpDoc/image/incomplete/0110.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_incomplete_0110.jpg,warpdoc_incomplete_0110,WarpDoc/image/incomplete/0110.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_perspective_0010.jpg,warpdoc_perspective_0010,WarpDoc/image/perspective/0010.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_perspective_0010.jpg,warpdoc_perspective_0010,WarpDoc/image/perspective/0010.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261239"
+gaussian_noise/warpdoc_perspective_0010.jpg,warpdoc_perspective_0010,WarpDoc/image/perspective/0010.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261239"
+sinusoidal_periodic/warpdoc_perspective_0010.jpg,warpdoc_perspective_0010,WarpDoc/image/perspective/0010.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_perspective_0010.jpg,warpdoc_perspective_0010,WarpDoc/image/perspective/0010.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_perspective_0060.jpg,warpdoc_perspective_0060,WarpDoc/image/perspective/0060.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_perspective_0060.jpg,warpdoc_perspective_0060,WarpDoc/image/perspective/0060.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261240"
+gaussian_noise/warpdoc_perspective_0060.jpg,warpdoc_perspective_0060,WarpDoc/image/perspective/0060.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261240"
+sinusoidal_periodic/warpdoc_perspective_0060.jpg,warpdoc_perspective_0060,WarpDoc/image/perspective/0060.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_perspective_0060.jpg,warpdoc_perspective_0060,WarpDoc/image/perspective/0060.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_perspective_0110.jpg,warpdoc_perspective_0110,WarpDoc/image/perspective/0110.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_perspective_0110.jpg,warpdoc_perspective_0110,WarpDoc/image/perspective/0110.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261241"
+gaussian_noise/warpdoc_perspective_0110.jpg,warpdoc_perspective_0110,WarpDoc/image/perspective/0110.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261241"
+sinusoidal_periodic/warpdoc_perspective_0110.jpg,warpdoc_perspective_0110,WarpDoc/image/perspective/0110.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_perspective_0110.jpg,warpdoc_perspective_0110,WarpDoc/image/perspective/0110.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_random_0010.jpg,warpdoc_random_0010,WarpDoc/image/random/0010.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_random_0010.jpg,warpdoc_random_0010,WarpDoc/image/random/0010.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261242"
+gaussian_noise/warpdoc_random_0010.jpg,warpdoc_random_0010,WarpDoc/image/random/0010.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261242"
+sinusoidal_periodic/warpdoc_random_0010.jpg,warpdoc_random_0010,WarpDoc/image/random/0010.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_random_0010.jpg,warpdoc_random_0010,WarpDoc/image/random/0010.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_random_0060.jpg,warpdoc_random_0060,WarpDoc/image/random/0060.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_random_0060.jpg,warpdoc_random_0060,WarpDoc/image/random/0060.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261243"
+gaussian_noise/warpdoc_random_0060.jpg,warpdoc_random_0060,WarpDoc/image/random/0060.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261243"
+sinusoidal_periodic/warpdoc_random_0060.jpg,warpdoc_random_0060,WarpDoc/image/random/0060.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_random_0060.jpg,warpdoc_random_0060,WarpDoc/image/random/0060.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_random_0110.jpg,warpdoc_random_0110,WarpDoc/image/random/0110.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_random_0110.jpg,warpdoc_random_0110,WarpDoc/image/random/0110.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261244"
+gaussian_noise/warpdoc_random_0110.jpg,warpdoc_random_0110,WarpDoc/image/random/0110.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261244"
+sinusoidal_periodic/warpdoc_random_0110.jpg,warpdoc_random_0110,WarpDoc/image/random/0110.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_random_0110.jpg,warpdoc_random_0110,WarpDoc/image/random/0110.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_rotate_0010.jpg,warpdoc_rotate_0010,WarpDoc/image/rotate/0010.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_rotate_0010.jpg,warpdoc_rotate_0010,WarpDoc/image/rotate/0010.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261245"
+gaussian_noise/warpdoc_rotate_0010.jpg,warpdoc_rotate_0010,WarpDoc/image/rotate/0010.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261245"
+sinusoidal_periodic/warpdoc_rotate_0010.jpg,warpdoc_rotate_0010,WarpDoc/image/rotate/0010.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_rotate_0010.jpg,warpdoc_rotate_0010,WarpDoc/image/rotate/0010.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_rotate_0060.jpg,warpdoc_rotate_0060,WarpDoc/image/rotate/0060.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_rotate_0060.jpg,warpdoc_rotate_0060,WarpDoc/image/rotate/0060.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261246"
+gaussian_noise/warpdoc_rotate_0060.jpg,warpdoc_rotate_0060,WarpDoc/image/rotate/0060.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261246"
+sinusoidal_periodic/warpdoc_rotate_0060.jpg,warpdoc_rotate_0060,WarpDoc/image/rotate/0060.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_rotate_0060.jpg,warpdoc_rotate_0060,WarpDoc/image/rotate/0060.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0
+base_originals/warpdoc_rotate_0110.jpg,warpdoc_rotate_0110,WarpDoc/image/rotate/0110.jpg,base_originals,1200,1600,"resized copy of source, max dim 1600, no synthetic degradation"
+salt_pepper/warpdoc_rotate_0110.jpg,warpdoc_rotate_0110,WarpDoc/image/rotate/0110.jpg,salt_pepper,1200,1600,"impulse noise: 2 percent black + 2 percent white pixels, seed 20261247"
+gaussian_noise/warpdoc_rotate_0110.jpg,warpdoc_rotate_0110,WarpDoc/image/rotate/0110.jpg,gaussian_noise,1200,1600,"additive Gaussian noise sigma=18, seed 20261247"
+sinusoidal_periodic/warpdoc_rotate_0110.jpg,warpdoc_rotate_0110,WarpDoc/image/rotate/0110.jpg,sinusoidal_periodic,1200,1600,"sinusoidal stripes amplitude=32, freq_x=28 cycles/image, freq_y=18 cycles/image"
+low_contrast_shadow/warpdoc_rotate_0110.jpg,warpdoc_rotate_0110,WarpDoc/image/rotate/0110.jpg,low_contrast_shadow,1200,1600,contrast compressed to 45 percent around 128 plus shadow gradient 0.45-1.0

@@ -5,9 +5,9 @@
 Pure classical Computer Vision (`OpenCV`, `NumPy`, `SciPy`) document preprocessing pipeline, Tesseract 5 OCR benchmark across WarpDoc (`1,020` pages, 6 categories), and native PySide6 desktop GUI.
 
 - **No ML/DL preprocessing:** Keep all Phase 2 stages classical (`geometry.py`, `frequency.py`, `enhance.py`).
-- **Degradation alignment:** Never add or claim filters for noise types absent from WarpDoc (no unjustified salt-and-pepper median filter; 2D FFT band-reject notch must remain symptom-gated so it skips `100%` of WarpDoc while still catching striped GUI uploads).
+- **Degradation alignment:** Both the switching-median impulse filter (`median_denoise_impulse` in `enhance.py`) and 2D FFT band-reject notch must remain symptom-gated so they skip clean WarpDoc pages while handling noisy/striped pages (`WarpDoc/dataset_completion/` and GUI uploads).
 - **Ground-truth boundary:** `WarpDoc/image/` is the sole pipeline input; `WarpDoc/digital/` is strictly evaluation-only reference ground truth; `WarpDoc/digital_margin/` is excluded and untouched.
-- **Zero dataset in Git:** Never commit or push `WarpDoc/`, heavy/photo-bearing `outputs/` (`outputs/enhanced/`, photo-bearing figures, `representative_samples/`, `failure_cases/`, `*.jsonl`, per-image CSVs), archive files (`*.zip`, `*.tar.gz`), or executed `notebooks/walkthrough.ipynb` cell outputs containing embedded dataset images. Only the 8 lightweight numeric benchmark charts/summaries explicitly un-ignored in `.gitignore` (`outputs/benchmark/`, `outputs/eval/summary_metrics.json`, `outputs/eval/figures/{cer_wer,word_f1}_by_category.png`, `outputs/audit/{category_overview.png,dataset_summary.json}`) may be tracked.
+- **Zero raw dataset in Git:** Never commit or push `WarpDoc/image/`, `WarpDoc/digital/`, `WarpDoc/digital_margin/` (only `WarpDoc/dataset_completion/` is allowed per `.gitignore`), heavy/photo-bearing `outputs/` (`outputs/enhanced/`, `outputs/enhanced_supplementary/`, `outputs/eval/supplementary_*`, photo-bearing figures, `representative_samples/`, `failure_cases/`, `*.jsonl`, per-image CSVs), archive files (`*.zip`, `*.tar.gz`), or executed `notebooks/walkthrough.ipynb` cell outputs containing embedded dataset images. Only the 8 lightweight numeric benchmark charts/summaries explicitly un-ignored in `.gitignore` (`outputs/benchmark/`, `outputs/eval/summary_metrics.json`, `outputs/eval/figures/{cer_wer,word_f1}_by_category.png`, `outputs/audit/{category_overview.png,dataset_summary.json}`) may be tracked.
 
 ## Environment & Commands
 
@@ -27,11 +27,11 @@ Pure classical Computer Vision (`OpenCV`, `NumPy`, `SciPy`) document preprocessi
 - `src/cv_doc_ocr/io_utils.py`: EXIF/CMYK/L/RGBA-safe `load_image_bgr()`, `index_warpdoc()` (skips dotfiles), `save_compact_output()`, metadata audit CLI.
 - `src/cv_doc_ocr/geometry.py`: `YCrCb`/`LAB` paper cue, validated 4-point `perspective_warp` with `masked_bbox_crop`/`full_frame` fallback, coarse-to-fine projection-profile deskew.
 - `src/cv_doc_ocr/frequency.py`: 512×512 Hann 2D FFT MAD Z-score peak detector, smooth Gaussian band-reject notch, Gaussian homomorphic filter.
-- `src/cv_doc_ocr/enhance.py`: Spatial `background_division`, spread-gated CLAHE, Immerkaer noise-gated bilateral denoise, blur-scaled USM, Sauvola & Gaussian adaptive binarization.
+- `src/cv_doc_ocr/enhance.py`: Spatial `background_division`, spread-gated CLAHE, symptom-gated `median_denoise_impulse`, Immerkaer noise-gated bilateral denoise, blur-scaled USM, Sauvola & Gaussian adaptive binarization.
 - `src/cv_doc_ocr/ocr.py`: Tesseract wrapper (`OMP_THREAD_LIMIT=1`) and CER/WER/Word-F1 metrics.
 - `src/cv_doc_ocr/eval.py`: Stratified ablation, resume-safe config-hashed batch runner, charts & failure reports.
 - `src/cv_doc_ocr/gui.py`: PySide6 desktop GUI (`QThread` worker + `_JobTracker`, `ImageCanvas`, stage tabs, diagnostics panel, copy/export).
-- `tests/`: Unit, regression, eval, and offscreen GUI tests (`conftest.py`, `test_io.py`, `test_pipeline.py`, `test_ocr_and_eval.py`, `test_gui.py`).
+- `tests/`: Unit, regression, eval, and offscreen GUI tests (`conftest.py`, `test_io.py`, `test_pipeline.py`, `test_median_impulse.py`, `test_ocr_and_eval.py`, `test_gui.py`).
 
 ## Known Pitfalls & Invariants
 
@@ -46,4 +46,4 @@ Pure classical Computer Vision (`OpenCV`, `NumPy`, `SciPy`) document preprocessi
 ## Verification Checklist
 
 - Run `QT_QPA_PLATFORM=offscreen uv run pytest -v` after source edits.
-- Before committing or pushing, verify `git status --short` and `git ls-files` contain zero dataset (`WarpDoc/`) or unapproved `outputs/` files (only the 8 numeric benchmark files explicitly un-ignored in `.gitignore` are allowed).
+- Before committing or pushing, verify `git status --short` and `git ls-files` contain zero raw dataset (`WarpDoc/{image,digital,digital_margin}/`; `WarpDoc/dataset_completion/` is allowed per `.gitignore`) or unapproved `outputs/` files (only the 8 numeric benchmark files explicitly un-ignored in `.gitignore` are allowed).

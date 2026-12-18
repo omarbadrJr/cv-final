@@ -108,10 +108,10 @@ flowchart TD
 | Stage | Module & Entrypoint | Measured Symptom | Gate / Parameters | Behavior |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Color & Cue** | `geometry.py:extract_paper_cue` | `LAB` lightness & chroma (`color_cast_mean`) | `0.65 * L + 0.35 * (1 - chroma)` | Extracts `YCrCb` `Y` channel and chroma-suppressed paper map to reject colored backgrounds (grass, soil, red signs). |
-| **2. Rectification & Deskew** | `geometry.py:rectify_page`, `estimate_skew_angle` | Mask solidity (`>= 0.86`), quad overlap (`>= 0.94`), blackhat row-diff peak ratio | `skew_threshold_deg = 0.5°`, `max_output_dim = 2400` | Uses Otsu + `RETR_EXTERNAL` hole-fill (plus LAB Canny fallback when area `< 16%` or off-center); runs `perspective_warp` or safe `masked_bbox_crop` / `full_frame`, then coarse/fine deskew (`±15°` warp / `±60°` fallback, peak ratio `>= 1.35`, `>= 2.6` above `25°`). |
+| **2. Rectification & Deskew** | `geometry.py:rectify_page`, `estimate_skew_angle` | Mask solidity (`>= 0.86`), quad overlap (`>= 0.94`), blackhat row-diff peak ratio | `skew_threshold_deg = 0.5°`, `max_output_dim = 2400` | Scores multi-evidence document-mask candidates (paper-cue Otsu, LAB tight/shadow similarity, edge-cut variants, GrabCut) on ink capture, paper purity, boundary gradient support, solidity, and center prior, with `RETR_EXTERNAL` hole-fill; validates quads on coverage, angles, foreshortening, ink retention, planarity, and per-side edge support before `perspective_warp`, otherwise safe `masked_bbox_crop` / `full_frame`. Deskew is coarse/fine projection-profile search (`±15°` warp / `±60°` fallback) cross-validated by Docstrum neighbor-angle consensus, and the fallback path can apply guarded quadratic-baseline curvature dewarping. |
 | **3. Frequency Diagnostic** | `frequency.py:detect_and_filter_periodic_noise` | 512×512 Hann 2D FFT MAD Z-score (`peak_prominence`) | `peak_z_threshold = 7.0`, `notch_sigma = 5.0` | Excludes DC (`r < 14`) and on-axis text streaks (`\|dx\| <= 5` or `\|dy\| <= 5`); checks conjugate pairs and applies Gaussian notches only if periodic spikes appear (with homomorphic filter also implemented). |
 | **4. Illumination & Contrast** | `enhance.py:normalize_illumination` | Estimated background spread (`P95 - P5`) | `illumination_method = "background_division"`, `spread_threshold = 18.0`, `max_clahe_clip = 2.2` | Blends morphological-closing `background_division` (`alpha ∈ [0.35, 1.0]`), stretches `P1–P99`, and applies `8×8` CLAHE only when `illumination_spread >= 18.0`. |
-| **5. Denoise & Sharpen** | `enhance.py:denoise_and_sharpen`, `estimate_noise_sigma` | Immerkaer 3×3 Laplacian `noise_sigma` & `laplacian_var` | `noise_threshold = 2.5`, `sharpen_min = 0.25`, `sharpen_max = 1.1` | Runs edge-preserving bilateral denoise (`d=5`, `sigmaSpace=25`) only when `noise_sigma > 2.5` (no unjustified S&P median filter), then blur-scaled Unsharp Mask (`sigma=1.0`). |
+| **5. Denoise & Sharpen** | `enhance.py:denoise_and_sharpen`, `estimate_noise_sigma` | Immerkaer 3×3 Laplacian `noise_sigma` & `laplacian_var` | `impulse_threshold = 0.008`, `impulse_diff = 60`, `noise_threshold = 2.5`, `sharpen_min = 0.25`, `sharpen_max = 1.1` | First a symptom-gated switching median (`median_denoise_impulse`): a pixel counts as an impulse only if near-black/near-white AND far (>60) from its 3×3 median; the stage runs only when the impulse fraction exceeds `0.008` and replaces only detected pixels, so text strokes are untouched. Then edge-preserving bilateral denoise (`d=5`, `sigmaSpace=25`) only when `noise_sigma > 2.5`, then blur-scaled Unsharp Mask (`sigma=1.0`). Gate verified on real data: fires on 30/30 supplementary salt-and-pepper images, 0/30 base originals, 0/30 plain WarpDoc sample pages. |
 | **6. Segmentation** | `enhance.py:binarize_for_ocr` | Component area for speckle cleanup | `ocr_output_mode = "grayscale"`, `sauvola_window = 31`, `k = 0.2`, `min_speckle_area = 4` | Computes Sauvola (or Gaussian adaptive, `block=31`, `C=10`) with speckle removal; outputs normalized grayscale to Tesseract 5 LSTM per ablation winner. |
 
 <details>
@@ -174,7 +174,8 @@ Extract the archive directly into the repository root:
 WarpDoc/
 ├── image/<category>/*.jpg      # Input camera-captured photos (1,020 total, 2,212.64 MB)
 ├── digital/<category>/*.jpg    # Clean reference renders (evaluation OCR ground truth ONLY)
-└── digital_margin/             # Excluded and untouched
+├── digital_margin/             # Excluded and untouched
+└── dataset_completion/         # Supplementary self-applied degradations (150 images, see below)
 ```
 
 > [!NOTE]
@@ -195,6 +196,51 @@ WarpDoc/
 ![WarpDoc Dataset Category Overview](outputs/audit/category_overview.png)
 
 *Source data: [`outputs/audit/dataset_summary.json`](outputs/audit/dataset_summary.json)*
+
+---
+
+### Supplementary Dataset Completion Set (`WarpDoc/dataset_completion/`)
+
+WarpDoc contains real geometric and illumination degradations but no explicit
+impulse noise, strong Gaussian grain, or periodic stripes. So that every
+pipeline stage is exercised on data that actually contains its symptom, a
+supplementary set applies the missing degradations ourselves to 30 real
+captured base pages (2 photographed school-book pages from different books in
+`test-sampels/`, plus 28 WarpDoc pages sampled across all six categories),
+each in 5 versions — 150 images total (120 degraded):
+
+| Folder | Count | Degradation applied | Pipeline stage it exercises |
+| :--- | ---: | :--- | :--- |
+| `base_originals/` | 30 | None (resized copy, max dimension 1600) | Reference for before/after |
+| `salt_pepper/` | 30 | Impulse noise: 2% black + 2% white pixels | Symptom-gated switching-median filtering (`median_impulse_denoise`) |
+| `gaussian_noise/` | 30 | Additive Gaussian noise, sigma = 18 | Immerkaer gate + bilateral denoise |
+| `sinusoidal_periodic/` | 30 | Sinusoidal stripes, amplitude 32, 28 × 18 cycles/image | 2D FFT peak gate + Gaussian notch |
+| `low_contrast_shadow/` | 30 | Contrast compressed to 45% plus shadow gradient | Background division + CLAHE |
+
+Generation is deterministic; exact source path, dimensions, parameters, and
+seed for every file are in `WarpDoc/dataset_completion/manifest.csv`, and the
+full expansion log with remaining steps is in
+`WarpDoc/dataset_completion/DATASET_EXPANSION_12_TO_30_PAGES.md`.
+Before/after OCR metrics on the 120 degraded images (full pipeline, locked
+config; reference = OCR of the clean `WarpDoc/digital` page for WarpDoc base
+pages, OCR of the base original for the 2 photographed book pages; full data
+in `outputs/eval/supplementary_metrics.json`, enhanced images in
+`outputs/enhanced_supplementary/`):
+
+| Condition | n | Mean CER raw → enhanced | Mean WER raw → enhanced | Word F1 raw → enhanced | Mean conf raw → enhanced | CER improved / worse / same |
+| :--- | ---: | :--- | :--- | :--- | :--- | :--- |
+| `salt_pepper` | 30 | 0.8346 → **0.7584** | 0.9475 → **0.8950** | 0.1289 → **0.1828** | 21.38 → **35.66** | 18 / 8 / 4 |
+| `gaussian_noise` | 30 | 0.8039 → **0.6558** | 0.8671 → **0.8193** | 0.2107 → **0.2823** | 35.79 → **39.90** | 19 / 8 / 3 |
+| `sinusoidal_periodic` | 30 | 0.7931 → 0.7957 | 0.8756 → 0.8947 | 0.1958 → 0.1888 | 34.51 → 27.97 | 12 / 12 / 6 |
+| `low_contrast_shadow` | 30 | 0.8148 → **0.5579** | 0.8697 → **0.7390** | 0.2097 → **0.4289** | 46.31 → **53.63** | 26 / 3 / 1 |
+| **Overall** | **120** | **0.8116 → 0.6920** | **0.8900 → 0.8370** | **0.1863 → 0.2707** | **34.50 → 39.29** | **75 / 31 / 14** |
+
+Honest limits: these synthetic degradations are harsher than plain WarpDoc
+(raw mean CER 0.81 vs 0.67), empty OCR only drops from 43/120 to 28/120, and
+`sinusoidal_periodic` does not improve overall — the FFT notch gate fired on
+only 15/30 of those images. The median gate fired on 30/30 salt-and-pepper
+images inside the full pipeline (and, after illumination normalization, also
+on some Gaussian/shadow pages, where replacing extreme pixels is harmless).
 
 ---
 
@@ -306,7 +352,7 @@ Download the WarpDoc archive from [Google Drive](https://drive.google.com/file/d
    ```bash
    uv run jupyter notebook notebooks/walkthrough.ipynb
    ```
-6. **Full Test Suite (23 tests, requires `WarpDoc/`)**:
+6. **Full Test Suite (31 tests, requires `WarpDoc/`)**:
    ```bash
    # macOS / Linux
    QT_QPA_PLATFORM=offscreen uv run pytest -v
@@ -337,7 +383,7 @@ Download the WarpDoc archive from [Google Drive](https://drive.google.com/file/d
 ├── src/cv_doc_ocr/
 │   ├── __init__.py
 │   ├── io_utils.py             # Dataset indexer, EXIF/CMYK-safe loader, compact PNG writer, audit CLI
-│   ├── geometry.py             # YCrCb/LAB paper cue, perspective warp / crop fallback, projection deskew
+│   ├── geometry.py             # YCrCb/LAB paper cue, multi-evidence mask detection (LAB similarity, edge-cut, GrabCut), perspective warp / crop fallback, Docstrum-verified deskew, curvature dewarping
 │   ├── frequency.py            # 2D FFT MAD peak detector, smooth Gaussian notch, homomorphic filter
 │   ├── enhance.py              # Illumination division, CLAHE, bilateral denoise, USM, Sauvola/Gaussian binarization
 │   ├── pipeline.py             # PipelineConfig JSON I/O, PipelineResult, run_pipeline() backbone
@@ -349,6 +395,7 @@ Download the WarpDoc archive from [Google Drive](https://drive.google.com/file/d
 │   ├── conftest.py
 │   ├── test_gui.py
 │   ├── test_io.py
+│   ├── test_median_impulse.py
 │   ├── test_ocr_and_eval.py
 │   └── test_pipeline.py
 ├── pyproject.toml
@@ -404,6 +451,6 @@ Inspecting the 6 lowest `cer_improvement` cases in `outputs/eval/failure_cases/`
 | `incomplete/0087` | `perspective_warp`, `-5.00°` | `0.1716 → 1.0000` | `887 → 0` | **False quad on partial page:** High illumination spread (`82.0`) and incomplete page boundaries caused an invalid perspective warp that lost the `6,528`-char text body (`enh_len = 0`). |
 
 ### Key Architectural Boundaries
-1. **Planar geometry only:** 4-point homography (`perspective_warp`) and affine rotation cannot flatten 3D cylindrical curvature (`curved`) or sharp multi-plane creases (`fold`, `random`).
+1. **Guarded curvature handling:** 4-point homography (`perspective_warp`) and affine rotation cannot flatten 3D cylindrical curvature (`curved`) or sharp multi-plane creases (`fold`, `random`). A quadratic-baseline curvature dewarp runs only on the `masked_bbox_crop` / `full_frame` path when at least 5 consistent text-line baselines pass Jacobian and displacement safety gates; pages that fail those gates keep their curvature rather than risk distorting text.
 2. **Luminance/chroma page segmentation sensitivity:** Without learned semantic page boundaries, severe shading (`random/0121`) or incomplete page edges (`incomplete/0087`) can occasionally produce an over-tight quad instead of triggering `masked_bbox_crop`.
 3. **Global projection-profile deskew sensitivity:** Strong background lines or deep diagonal crumple shadows inside a fallback crop can dominate horizontal projection energy (`random/0138`).

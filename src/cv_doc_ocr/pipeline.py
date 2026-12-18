@@ -26,6 +26,8 @@ class PipelineConfig:
     spread_threshold: float = 18.0
     max_clahe_clip: float = 2.2
     noise_threshold: float = 2.5
+    impulse_threshold: float = 0.008
+    impulse_diff: int = 60
     sharpen_min: float = 0.25
     sharpen_max: float = 1.1
     ocr_output_mode: Literal["grayscale", "sauvola", "gaussian_adaptive"] = "grayscale"
@@ -92,6 +94,8 @@ def run_pipeline(
         illum_y,
         noise_threshold=cfg.noise_threshold,
         sharpen_range=(cfg.sharpen_min, cfg.sharpen_max),
+        impulse_threshold=cfg.impulse_threshold,
+        impulse_diff=cfg.impulse_diff,
     )
     binarized, ocr_input = binarize_for_ocr(
         enhanced_gray,
@@ -122,6 +126,10 @@ def run_pipeline(
         applied.append("clahe")
     else:
         skipped.append("clahe")
+    if sharp_diag["median_applied"]:
+        applied.append("median_impulse_denoise")
+    else:
+        skipped.append("median_impulse_denoise")
     if sharp_diag["denoise_applied"]:
         applied.append("bilateral_denoise")
     else:

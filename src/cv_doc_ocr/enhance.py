@@ -79,12 +79,50 @@ def estimate_noise_sigma(gray: np.ndarray) -> float:
     return float(total * math.sqrt(0.5 * math.pi) / (6.0 * (w - 2) * (h - 2)))
 
 
+def median_denoise_impulse(
+    gray: np.ndarray,
+    impulse_threshold: float = 0.008,
+    impulse_diff: int = 60,
+) -> tuple[np.ndarray, dict[str, Any]]:
+    """Symptom-gated switching-median removal of salt-and-pepper noise.
+
+    A pixel counts as an impulse only if it is near-black or near-white AND
+    far from its 3x3 median, so real text strokes (dark pixels surrounded by
+    dark pixels) are never counted. The stage runs only when the impulse
+    fraction exceeds the threshold, and replaces only the detected pixels
+    with their local median, leaving every other pixel untouched.
+    """
+    median = cv2.medianBlur(gray, 3)
+    diff = cv2.absdiff(gray, median)
+    impulse_mask = ((gray <= 10) | (gray >= 245)) & (diff > impulse_diff)
+    impulse_fraction = float(np.mean(impulse_mask))
+
+    median_applied = impulse_fraction > impulse_threshold
+    if median_applied:
+        cleaned = gray.copy()
+        cleaned[impulse_mask] = median[impulse_mask]
+    else:
+        cleaned = gray
+
+    return cleaned, {
+        "impulse_fraction": round(impulse_fraction, 5),
+        "median_applied": median_applied,
+    }
+
+
 def denoise_and_sharpen(
     gray: np.ndarray,
     noise_threshold: float = 2.5,
     sharpen_range: tuple[float, float] = (0.25, 1.1),
+    impulse_threshold: float = 0.008,
+    impulse_diff: int = 60,
 ) -> tuple[np.ndarray, dict[str, Any]]:
-    """Apply noise-gated edge-preserving bilateral filtering and blur-scaled Unsharp Masking."""
+    """Apply gated median + noise-gated bilateral filtering and Unsharp Masking."""
+    gray, median_diag = median_denoise_impulse(
+        gray,
+        impulse_threshold=impulse_threshold,
+        impulse_diff=impulse_diff,
+    )
     noise_sigma = estimate_noise_sigma(gray)
     denoise_applied = noise_sigma > noise_threshold
     if denoise_applied:
@@ -103,6 +141,7 @@ def denoise_and_sharpen(
     sharpened = np.clip((1.0 + sharpen_amount) * denoised_f - sharpen_amount * blurred, 0.0, 255.0).astype(np.uint8)
 
     return sharpened, {
+        **median_diag,
         "noise_sigma": round(noise_sigma, 3),
         "laplacian_var": round(lap_var, 2),
         "denoise_applied": denoise_applied,
